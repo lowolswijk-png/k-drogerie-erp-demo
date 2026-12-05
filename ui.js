@@ -1,0 +1,3 @@
+// Keep responsive table labels in sync with all views, searches and filters.
+const renderBeforeTheme=render;
+render=function(){renderBeforeTheme();document.querySelectorAll('.table-wrap').forEach(wrap=>{wrap.classList.add('mobile-cards');const labels=[...wrap.querySelectorAll('thead th')].map(th=>th.textContent.trim());wrap.querySelectorAll('tbody tr').forEach(row=>[...row.children].forEach((td,i)=>{td.dataset.label=labels[i]||''}));});document.querySelectorAll('nav a').forEach(a=>{const label=a.querySelector('.nav-label');if(label&&a.hash==='#analytics')label.textContent='Inzicht';if(label&&a.hash==='#connections')label.textContent='Kanalen';if(a.hash==='#'+view)a.setAttribute('aria-current','page');});};render();
